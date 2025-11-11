@@ -1,0 +1,258 @@
+/* styles gerais */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+}
+
+.App {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho */
+header {
+  background: #98b2ce;
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Barra de pesquisa */
+.search-bar {
+  margin: 20px 0;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.search-bar button {
+  width: 100%;
+  padding: 14px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.search-bar button:hover {
+  background-color: #2980b9;
+}
+
+/* display de produto */
+.product-display {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.product-image {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.product-image img {
+  max-width: 200px;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Estilo do histórico */
+.history-container {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.history-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.history-item:hover {
+  background-color: #f8f9fa;
+}
+
+/* Botão flutuante de histórico */
+.history-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(52,152,219,0.25);
+  z-index: 1000;
+}
+.history-toggle .history-count {
+  background: #e74c3c;
+  color: white;
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+/* Drawer do histórico */
+.history-drawer {
+  position: fixed;
+  right: 24px;
+  bottom: 80px;
+  width: 320px;
+  max-height: 60vh;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.history-drawer-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px;
+  background: transparent;
+}
+.history-close {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.history-drawer-body {
+  padding: 12px;
+  overflow: auto;
+}
+/* responsividade */
+@media (min-width: 768px) {
+  .search-bar form {
+    display: flex;
+    gap: 10px;
+  }
+
+  .search-bar button {
+    width: auto;
+    min-width: 120px;
+  }
+}
+
+/* Menu lateral superior esquerda */
+.menu-lateral {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1200;
+}
+.menu-btn {
+  background: #2c3e50;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Modal simples para o menu */
+.menu-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 80px 16px 16px 16px;
+  z-index: 1300;
+}
+.menu-modal-content {
+  background: white;
+  border-radius: 8px;
+  padding: 12px;
+  width: 360px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+.menu-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  float: right;
+  cursor: pointer;
+}
+
+/* Card genérico usado em formulários */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Form grid para CadastrarProduto */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.form-field label {
+  font-weight: 600;
+}
+.form-full {
+  grid-column: 1 / -1;
+}
+.preview-box {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border: 1px dashed #e5e7eb;
+  padding: 8px;
+  border-radius: 6px;
+  min-height: 120px;
+}
+.preview-img {
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.preview-placeholder {
+  color: #6b7280;
+  font-size: 14px;
+}
+.form-actions button { min-width: 100px; }
+
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-full { grid-column: 1 / -1; }
+}
